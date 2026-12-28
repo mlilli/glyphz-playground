@@ -24,6 +24,7 @@ engine's public package exports, so it doubles as a check that those exports are
 | `src/analytics/`                  | Cloudflare Web Analytics loader: one per page, live host only; edge injection is off for this host |
 | `src/llms/`, `src/navigation.ts`  | `llms.txt` and `llms-full.txt`, built from the docs in the sidebar's order                         |
 | `art/lighthouse/`                 | The hero's painting and its four light masks, all 1920 × 800 (CC0)                                 |
+| `public/examples/`                | The Examples page's stills, copied from glyphz-examples as they are, so their cells stay crisp     |
 | `public/hero/`                    | The hero's images and no-JavaScript still, all written by `pnpm build:hero`                        |
 | `src/pages/playground.astro`      | The playground page                                                                                |
 | `src/playground/app.ts`           | `startPlayground()`: the controls, the live scene, the inspector, import/export                    |

@@ -35,12 +35,13 @@ const pageUrl = (site: SiteInfo, id: string): string => (id === 'index' ? `${sit
 
 /**
  * Turn the home page's MDX into plain Markdown: imports go, cards become headings with their text, link cards become
- * links, and grid wrappers disappear.
+ * links, images become Markdown images, and grid wrappers disappear.
  */
 export const mdxToMarkdown = (body: string): string =>
 	body
 		.replaceAll(/^import .*$/gmu, '')
 		.replaceAll(/<\/?CardGrid>/gu, '')
+		.replaceAll(/<img src="([^"]*)" alt="([^"]*)"[^>]*>/gu, '![$2]($1)')
 		.replaceAll(/<LinkCard title="([^"]*)" href="([^"]*)" description="([^"]*)" \/>/gu, '- [$1]($2): $3')
 		.replaceAll(/[ \t]*<Card title="([^"]*)"[^>]*>([\s\S]*?)<\/Card>/gu, (_match, title: string, text: string) => `\n### ${title}\n\n${text.replaceAll(/\s+/gu, ' ').trim()}\n`)
 		.replaceAll(/^ {2}(?=- \[)/gmu, '')

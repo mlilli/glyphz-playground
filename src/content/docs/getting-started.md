@@ -91,6 +91,7 @@ and is safe to call more than once.
 
 ## Next
 
+- [Examples](/examples/): this page's code as finished apps, including one with a still image as its fallback.
 - [Scene manifests](/guides/scene-manifests/): what goes in the JSON.
 - [Accessibility](/guides/accessibility/): pause controls, reduced motion and contrast.
 - [Hosting and security](/guides/hosting-and-security/): asset sizes and Content Security Policy.
