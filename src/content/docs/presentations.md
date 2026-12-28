@@ -38,8 +38,12 @@ step. The hero on this site is drawn that way, and its phosphor switch changes o
 
 `unfiltered` has no palette, so it takes no brightness matching. Added in `@glyphz/core` and `@glyphz/schema` 0.2.0.
 
-:::tip ASCII and binary choose characters by brightness, so dark scenes come out sparse. They show best on bright scenes
-or with a lighter palette. :::
+:::tip
+
+ASCII and binary choose characters by brightness, so dark scenes come out sparse. They show best on bright scenes or
+with a lighter palette.
+
+:::
 
 ## Choosing in the manifest
 

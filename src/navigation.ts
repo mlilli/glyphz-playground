@@ -23,6 +23,7 @@ export const SIDEBAR: readonly NavGroup[] = [
 			{ label: 'Getting started', slug: 'getting-started' },
 			{ label: 'Presentations', slug: 'presentations' },
 			{ label: 'Playground', link: '/playground/' },
+			{ label: 'Examples', slug: 'examples' },
 			{ label: 'Questions and answers', slug: 'faq' },
 		],
 		label: 'Start here',

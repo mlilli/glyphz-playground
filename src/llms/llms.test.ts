@@ -20,6 +20,10 @@ describe('mdxToMarkdown', () => {
 		expect(mdxToMarkdown(pages[0]?.body ?? '')).toBe('### One\n\nFirst line.\n\n- [Start](/start/): Begin.');
 	});
 
+	it('keeps an image as a Markdown image with its description', () => {
+		expect(mdxToMarkdown('<img src="/examples/a.png" alt="A ridge at night." width="720" height="300" />')).toBe('![A ridge at night.](/examples/a.png)');
+	});
+
 	it('leaves plain Markdown alone, indented code included', () => {
 		expect(mdxToMarkdown(pages[1]?.body ?? '')).toBe(pages[1]?.body);
 	});
