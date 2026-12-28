@@ -26,5 +26,8 @@
 /examples/*.png
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/studio/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /playground/test-card.png
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
