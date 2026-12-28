@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://glyphz.mikelilli.com/sitemap-index.xml

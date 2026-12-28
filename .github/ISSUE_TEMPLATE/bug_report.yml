@@ -1,0 +1,41 @@
+name: Bug report
+description: Something is broken or wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For anything security-sensitive, use the private process in
+        [`SECURITY.md`](../blob/main/SECURITY.md) instead of a public issue. Questions are welcome here
+        too: say it is a question, so the answer is searchable for the next person.
+
+  - type: input
+    id: where
+    attributes:
+      label: Page
+      placeholder: "https://glyphz.mikelilli.com/playground/ (a playground link carries its settings)"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: What to do to see the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual
+      description: What you expected, what happened instead, and any error in the browser's console.
+    validations:
+      required: true

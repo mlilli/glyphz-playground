@@ -1,0 +1,17 @@
+name: Suggestion
+description: Something missing, unclear or worth adding.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way? Describe the problem rather than a solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Optional. How you imagine it working.

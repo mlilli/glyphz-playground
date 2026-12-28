@@ -1,0 +1,54 @@
+version: "0.2"
+language: en
+allowCompoundWords: true
+# GitHub Security Advisory IDs carry random hash segments.
+ignoreRegExpList:
+  - "GHSA-[0-9A-Za-z]{4}-[0-9A-Za-z]{4}-[0-9A-Za-z]{4}"
+ignorePaths:
+  - node_modules/**
+  - "**/node_modules/**"
+  - .git/**
+  - "**/.cache/**"
+  - .husky/_/**
+  - "**/tmp/**"
+  - "**/coverage/**"
+  - "**/dist/**"
+  - ".astro/**"
+  # Generated from the engine's declarations, which the engine's own repository spell-checks.
+  - src/content/docs/reference/api/**
+  - cspell.config.yaml
+  - pnpm-lock.yaml
+words:
+  - astrojs
+  - Bayer
+  - Braille
+  - describedby
+  - dithering
+  - esbuild
+  - fontsource
+  - glyphz
+  - halftone
+  - Husky
+  - katex
+  - labelledby
+  - Lilli
+  - llms
+  - llmstxt
+  - luma
+  - mikelilli
+  - mlilli
+  - mozjpeg
+  - nums
+  - nvmrc
+  - Pagefind
+  - Plex
+  - rrggbb
+  - seti
+  - sitemap
+  - starlight
+  - tarballs
+  - vite
+  - vitest
+  - wasm
+  - workerd
+  - wrangler

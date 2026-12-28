@@ -1,0 +1,48 @@
+---
+/**
+ * The playground: one scene in all seven presentations, every rendering setting, the cell inspector and shareable
+ * JSON. The app builds its own controls; this page gives it the site's header, a heading and a fallback without
+ * JavaScript.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage
+	frontmatter={{
+		description: 'Try GlyphZ: one scene drawn as ANSI blocks, ASCII, binary, Braille, pixel art, halftone glyphs or unfiltered, with live settings and a cell inspector.',
+		template: 'splash',
+		title: 'Playground',
+	}}
+>
+	<p>One scene, seven ways to draw it. Change any setting, inspect a single cell, and share the exact setup as a link.</p>
+	<div id="playground-root" class="not-content">
+		<!-- The default frame, drawn by the engine at build time, shown until the app replaces it. -->
+		<img class="playground-poster" src="/playground/test-card.png" alt="" width="480" height="240" fetchpriority="high" />
+		<noscript>The playground runs the engine in your browser, so it needs JavaScript.</noscript>
+	</div>
+</StarlightPage>
+
+<script>
+	import '../playground/page.ts';
+</script>
+
+<style is:global>
+	/* The playground needs the page's full width, not the reading column. */
+	.sl-container:has(#playground-root) {
+		max-width: none;
+	}
+
+	/* Reserve a screen's height so the page footer starts below the fold and nothing shifts when the app appears. */
+	#playground-root {
+		min-height: calc(100vh - var(--sl-nav-height, 3.5rem));
+	}
+
+	.playground-poster {
+		display: block;
+		width: min(100%, 60rem);
+		height: auto;
+		margin-block-start: 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		image-rendering: pixelated;
+	}
+</style>

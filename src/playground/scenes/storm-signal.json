@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "id": "storm-signal",
+  "metadata": {
+    "title": "Storm signal",
+    "license": "CC0-1.0",
+    "description": "A transmitter on a ridge in falling snow, with signal arcs and drifting code digits, each on its own control."
+  },
+  "viewport": {
+    "aspectRatio": 2.4,
+    "coordinateSpace": "normalized",
+    "fit": "cover"
+  },
+  "rendering": {
+    "presentation": "ansi",
+    "mapping": "quadrant",
+    "palette": "storm",
+    "grid": {
+      "columns": 160
+    },
+    "dithering": {
+      "algorithm": "bayer",
+      "intensity": 0.3
+    }
+  },
+  "palettes": {
+    "storm": {
+      "colors": [
+        "#04060c",
+        "#0c1626",
+        "#1a2b44",
+        "#30486a",
+        "#5a7596",
+        "#9fb4c8",
+        "#e6eef5",
+        "#ffffff",
+        "#00ccff",
+        "#0a5f7a",
+        "#ff4a3d",
+        "#2a2f36"
+      ]
+    }
+  },
+  "inputs": {
+    "snow": {
+      "type": "number",
+      "default": 0.6,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "signalActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "code": {
+      "type": "number",
+      "default": 0.5,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "beaconOn": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "behaviors": [
+    {
+      "id": "sky",
+      "type": "glyphz.procedural.gradient",
+      "version": 1,
+      "config": {
+        "from": "#04060c",
+        "to": "#30486a"
+      }
+    },
+    {
+      "id": "signal",
+      "type": "glyphz.particles.signal-rings",
+      "version": 1,
+      "config": {
+        "activeInput": "signalActive",
+        "color": "#00ccff",
+        "originX": 0.62,
+        "originY": 0.36,
+        "radius": 0.3,
+        "thickness": 0.012,
+        "shape": "arc",
+        "periodMs": 900,
+        "lifetimeMs": 2600
+      }
+    },
+    {
+      "id": "code-bits",
+      "type": "glyphz.particles.code-bits",
+      "version": 1,
+      "config": {
+        "color": "#00ccff",
+        "count": 40,
+        "perSecond": 4,
+        "lifetimeMs": 2000,
+        "rise": 0.08,
+        "size": 0.05
+      }
+    },
+    {
+      "id": "snow",
+      "type": "glyphz.particles.snow",
+      "version": 1,
+      "config": {
+        "count": 500,
+        "dither": true,
+        "haze": 0.2,
+        "intensityInput": "snow",
+        "size": 0.02,
+        "speed": 0.12,
+        "wind": 0.03
+      }
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "source": {
+        "type": "procedural",
+        "behavior": "sky"
+      },
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "id": "far-ridge",
+      "source": {
+        "type": "solid",
+        "color": "#1a2b44"
+      },
+      "transform": {
+        "x": 0,
+        "y": 0.62,
+        "width": 1,
+        "height": 0.38
+      }
+    },
+    {
+      "id": "near-ridge",
+      "source": {
+        "type": "solid",
+        "color": "#0c1626"
+      },
+      "transform": {
+        "x": 0.35,
+        "y": 0.55,
+        "width": 0.65,
+        "height": 0.45
+      }
+    },
+    {
+      "id": "tower",
+      "source": {
+        "type": "solid",
+        "color": "#2a2f36"
+      },
+      "transform": {
+        "x": 0.615,
+        "y": 0.37,
+        "width": 0.01,
+        "height": 0.18
+      }
+    },
+    {
+      "id": "beacon",
+      "source": {
+        "type": "solid",
+        "color": "#ff4a3d"
+      },
+      "transform": {
+        "x": 0.612,
+        "y": 0.355,
+        "width": 0.016,
+        "height": 0.025
+      }
+    },
+    {
+      "id": "signal",
+      "source": {
+        "type": "procedural",
+        "behavior": "signal"
+      },
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "id": "code",
+      "source": {
+        "type": "procedural",
+        "behavior": "code-bits"
+      },
+      "transform": {
+        "x": 0.05,
+        "y": 0.1,
+        "width": 0.5,
+        "height": 0.7
+      }
+    },
+    {
+      "id": "snow",
+      "source": {
+        "type": "procedural",
+        "behavior": "snow"
+      },
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "id": "code-level",
+      "source": "code",
+      "target": {
+        "layer": "code",
+        "property": "opacity"
+      }
+    },
+    {
+      "id": "beacon-power",
+      "source": "beaconOn",
+      "target": {
+        "layer": "beacon",
+        "property": "opacity"
+      },
+      "mapping": {
+        "false": 0,
+        "true": 1
+      },
+      "transition": {
+        "durationMs": 400,
+        "easing": "ease-in-out",
+        "interrupt": "continue-from-current"
+      }
+    }
+  ]
+}

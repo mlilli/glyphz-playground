@@ -1,0 +1,271 @@
+---
+/**
+ * Starlight's splash hero, with the GlyphZ lighthouse drawn live behind it and the install command under the title.
+ * The canvas is decoration: it is hidden from assistive technology, and the phosphor switch is a real button group.
+ * Without JavaScript the still image stays, and the command can still be selected and copied by hand.
+ */
+import Default from '@astrojs/starlight/components/Hero.astro';
+
+import { PHOSPHORS } from '../hero/phosphors';
+
+const INSTALL_COMMAND = 'pnpm add @glyphz/schema @glyphz/core @glyphz/worker @glyphz/browser';
+---
+
+<div class="glyphz-hero not-content" data-glyphz-hero data-glyphz-phosphor="amber">
+	<div class="glyphz-hero-art" aria-hidden="true">
+		<img class="glyphz-hero-still" src="/hero/still-2.png" alt="" width="1280" height="536" fetchpriority="high" />
+		<canvas class="glyphz-hero-canvas"></canvas>
+	</div>
+	<div class="glyphz-hero-content">
+		<div class="glyphz-hero-text">
+			<Default />
+			<div class="glyphz-install" data-install>
+				<p class="glyphz-install-label">Install</p>
+				<div class="glyphz-install-row">
+					<pre class="glyphz-install-command"><code data-copy-source>{INSTALL_COMMAND}</code></pre>
+					<button class="glyphz-install-copy" type="button" aria-label="Copy install command" data-copy-button hidden>
+						<span data-copy-label aria-hidden="true">Copy</span>
+					</button>
+				</div>
+				<p class="glyphz-install-status" role="status" data-copy-status></p>
+			</div>
+		</div>
+	</div>
+	<div class="glyphz-hero-switch" role="group" aria-label="Phosphor color of the scene">
+		<span class="glyphz-hero-switch-label">Phosphor</span>
+		{
+			PHOSPHORS.map((phosphor, index) => (
+				<button type="button" data-phosphor={phosphor.id} aria-pressed={index === 0 ? 'true' : 'false'}>
+					<span class="swatch" style={`background:${phosphor.colors[4]}`} aria-hidden="true" />
+					{phosphor.label}
+				</button>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	import '../hero/hero.ts';
+	import { enhanceInstallCopy } from '../install/installCopy.ts';
+
+	const install = document.querySelector<HTMLElement>('[data-install]');
+
+	if (install !== null) {
+		enhanceInstallCopy(install, navigator);
+	}
+</script>
+
+<style>
+	.glyphz-hero {
+		position: relative;
+		isolation: isolate;
+		/* Full bleed: as wide as the viewport, whatever column the page puts the hero in. */
+		width: 100vw;
+		margin-inline: calc(50% - 50vw);
+		padding-inline: max(var(--sl-content-pad-x, 1rem), calc(50vw - 50%));
+		overflow: hidden;
+	}
+
+	/* The scene fills the hero and fades out toward the left, behind the title. */
+	.glyphz-hero-art {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 30%, #000 60%);
+	}
+
+	.glyphz-hero-art > * {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 72% 50%;
+	}
+
+	.glyphz-hero-canvas {
+		opacity: 0;
+		transition: opacity 0.6s ease;
+	}
+
+	.glyphz-hero[data-state='running'] .glyphz-hero-canvas,
+	.glyphz-hero[data-state='paused'] .glyphz-hero-canvas {
+		opacity: 1;
+	}
+
+	/* The still is amber; hide it once another phosphor is chosen and the scene runs. */
+	.glyphz-hero[data-state='running'] .glyphz-hero-still,
+	.glyphz-hero[data-state='paused'] .glyphz-hero-still {
+		visibility: hidden;
+	}
+
+	.glyphz-hero-content {
+		position: relative;
+		min-height: clamp(22rem, 42vw, 34rem);
+		display: grid;
+		align-items: center;
+	}
+
+	/* The title block reads over the art on narrow screens. */
+	.glyphz-hero-text {
+		max-width: 40rem;
+		padding-block: 3rem;
+	}
+
+	.glyphz-hero-content :global(.hero) {
+		padding-block: 0;
+	}
+
+	.glyphz-install {
+		margin-top: 1.75rem;
+	}
+
+	.glyphz-install-label {
+		margin: 0 0 0.4rem;
+		color: var(--sl-color-gray-2);
+		font-family: var(--glyphz-font-display);
+		font-size: var(--sl-text-xs);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.glyphz-install-row {
+		display: flex;
+		align-items: stretch;
+		max-width: 36rem;
+		border: 1px solid var(--sl-color-gray-4);
+		background: rgb(0 0 0 / 0.6);
+	}
+
+	:global(:root[data-theme='light']) .glyphz-install-row {
+		background: rgb(255 255 255 / 0.75);
+	}
+
+	.glyphz-install-command {
+		flex: 1;
+		margin: 0;
+		padding: 0.55rem 0.75rem;
+		overflow-x: auto;
+		border: 0;
+		background: transparent;
+		font-size: var(--sl-text-sm);
+		white-space: pre-wrap;
+	}
+
+	.glyphz-install-command code {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--sl-color-white);
+		font-family: var(--glyphz-font-display);
+	}
+
+	.glyphz-install-copy {
+		flex: none;
+		min-width: 5.5rem;
+		padding: 0 0.9rem;
+		border: 0;
+		border-inline-start: 1px solid var(--sl-color-gray-4);
+		border-radius: 0;
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+		font-family: var(--glyphz-font-display);
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.glyphz-install-copy:hover {
+		background: var(--sl-color-accent-high);
+	}
+
+	.glyphz-install-copy:focus-visible {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: 2px;
+	}
+
+	.glyphz-install-status {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.glyphz-hero-content :global(.hero h1) {
+		text-shadow: 0 0 1.5rem var(--sl-color-black);
+	}
+
+	.glyphz-hero-switch {
+		position: absolute;
+		right: var(--sl-content-pad-x, 1rem);
+		bottom: 2.5rem;
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		font-family: var(--glyphz-font-display);
+		font-size: var(--sl-text-xs);
+	}
+
+	.glyphz-hero-switch-label {
+		padding: 0.25rem 0.5rem;
+		/* The same dark plate as the buttons: the art behind is dark in both themes. */
+		background: rgb(0 0 0 / 0.6);
+		color: #ffffff;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+
+	.glyphz-hero-switch button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.25rem 0.5rem;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0;
+		background: rgb(0 0 0 / 0.6);
+		color: #ffffff;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.glyphz-hero-switch button[aria-pressed='true'] {
+		border-color: #ffffff;
+		box-shadow: 0.15rem 0.15rem 0 rgb(255 255 255 / 0.35);
+	}
+
+	.glyphz-hero-switch button:focus-visible {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: 2px;
+	}
+
+	.glyphz-hero-switch .swatch {
+		width: 0.6rem;
+		height: 0.6rem;
+	}
+
+	/* Without JavaScript the switch can do nothing, so it is hidden. */
+	.glyphz-hero:not([data-state]) .glyphz-hero-switch,
+	.glyphz-hero[data-state='failed'] .glyphz-hero-switch {
+		display: none;
+	}
+
+	@media (max-width: 50rem) {
+		.glyphz-hero-art {
+			mask-image: linear-gradient(to bottom, #000 0%, #000 55%, rgb(0 0 0 / 0.25) 100%);
+			opacity: 0.55;
+		}
+
+		:global(:root[data-theme='light']) .glyphz-hero-art {
+			opacity: 0.35;
+		}
+
+		.glyphz-hero-switch {
+			position: static;
+			justify-content: flex-end;
+			padding-block-end: 2rem;
+		}
+	}
+</style>

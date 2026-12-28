@@ -1,0 +1,35 @@
+# Wrangler (the Cloudflare deploy tool) needs its esbuild and workerd binaries; nothing else may run install scripts.
+allowBuilds:
+  esbuild: true
+  workerd: true
+
+# The engine comes from npm. Its shared lint configuration, @glyphz/eslint, is not published, so it comes from the
+# packed tarball in vendor/glyphz/ (see the README there).
+overrides:
+  "@glyphz/eslint": "file:./vendor/glyphz/glyphz-eslint-0.0.0.tgz"
+  # Astro's SVG optimizer (svgo, through css-select) pins css-what 7, which has three moderate advisories
+  # (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff). 8.1.0 fixes them with the same API.
+  "css-what": "8.1.0"
+  # The same path brings domutils 3, which has six advisories about deeply nested documents (two high, such as
+  # GHSA-42h4-gpjh-8xhf). svgo gives css-select its own document adapter, so it never calls domutils.
+  "domutils": "4.1.2"
+
+# Supply-chain policy, as in the engine: a registry version must be at least 7 days old. The vendored
+# tarball is a local file, so the quarantine never applies to it.
+minimumReleaseAge: 10080
+# Our own packages are published from the engine repository, so the quarantine does not apply to them.
+minimumReleaseAgeExclude:
+  - "@glyphz/*"
+
+# Accepted advisories, as in the engine (its SECURITY.md has the reasoning). KaTeX arrives only through
+# markdownlint-cli2's math extension, a development tool; this repository renders no math, and the
+# affected code never runs. Re-check when markdownlint-cli2 moves to katex 0.18.2 or later.
+#
+# The two minimatch advisories (moderate) arrive only through typedoc, which builds the API reference. They are
+# fixed only in minimatch 11, which removed `Minimatch#matchOne`, a method typedoc calls. typedoc never sets
+# `optimizationLevel` or calls `minimatch.escape()`, the affected features. Re-check when typedoc moves to minimatch 11.
+audit:
+  ignore:
+    - GHSA-238p-pmpm-9mq7
+    - GHSA-g3hv-75wg-m249
+    - GHSA-c859-jr93-m5j4

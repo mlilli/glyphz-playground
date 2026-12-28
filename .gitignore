@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+npm-debug.log*
+
+# Build and pack output
+*.tgz
+!vendor/glyphz/*.tgz
+dist/
+.turbo/
+*.tsbuildinfo
+
+# Tests and coverage
+coverage/
+.vitest/
+test-results/
+playwright-report/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Caches and scratch
+.cache/
+tmp/
+
+
+
+# Astro
+.astro/
+
+# Generated at build time by starlight-typedoc
+src/content/docs/reference/api/

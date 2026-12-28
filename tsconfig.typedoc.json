@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable", "WebWorker.ImportScripts"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ESNext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "files": [
+    "node_modules/@glyphz/schema/dist/index.d.ts",
+    "node_modules/@glyphz/schema/dist/migrations/index.d.ts",
+    "node_modules/@glyphz/core/dist/index.d.ts",
+    "node_modules/@glyphz/core/dist/behaviors/index.d.ts",
+    "node_modules/@glyphz/core/dist/renderers/ansi/index.d.ts",
+    "node_modules/@glyphz/core/dist/renderers/ascii/index.d.ts",
+    "node_modules/@glyphz/core/dist/renderers/binary/index.d.ts",
+    "node_modules/@glyphz/core/dist/renderers/braille/index.d.ts",
+    "node_modules/@glyphz/core/dist/renderers/custom/index.d.ts",
+    "node_modules/@glyphz/core/dist/renderers/pixel/index.d.ts",
+    "node_modules/@glyphz/core/dist/renderers/unfiltered/index.d.ts",
+    "node_modules/@glyphz/worker/dist/index.d.ts",
+    "node_modules/@glyphz/browser/dist/index.d.ts"
+  ]
+}

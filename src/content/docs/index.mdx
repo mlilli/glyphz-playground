@@ -1,0 +1,57 @@
+---
+title: GlyphZ Engine
+description:
+  A deterministic TypeScript engine for animated character-cell scenes, drawn to a canvas from a scene manifest.
+template: splash
+hero:
+  tagline:
+    Animated scenes in ANSI blocks, ASCII, binary, Braille, pixel art and custom glyphs. Deterministic, worker-first and
+    framework-free.
+  actions:
+    - text: Get started
+      link: /getting-started/
+      icon: right-arrow
+    - text: Open the playground
+      link: /playground/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## What it does
+
+<CardGrid>
+  <Card title="Seven presentations" icon="seti:pipeline">
+    One scene, drawn as ANSI quadrant blocks, ASCII, binary digits, Braille dots, halftone glyphs, pixel art or its own
+    colors. Switch between them while it runs.
+  </Card>
+  <Card title="Scenes are data" icon="document">
+    A versioned JSON manifest describes layers, lighting, inputs and behaviors. A strict validator reports every
+    problem with its path before anything runs.
+  </Card>
+  <Card title="Same seed, same frames" icon="random">
+    Fixed 60 Hz ticks and seeded random streams: a scene plays out identically on the worker, on the main thread and in
+    every browser.
+  </Card>
+  <Card title="Off the main thread" icon="rocket">
+    Scenes run in a module worker on a transferred `OffscreenCanvas` where the browser allows it, and fall back to the
+    main thread by themselves.
+  </Card>
+  <Card title="Light and weather" icon="sun">
+    Time of day, ambient and directional light, glowing masks, snow, signal rings, drifting code and starfields, all
+    driven by your inputs.
+  </Card>
+  <Card title="No framework, no dependencies" icon="puzzle">
+    Plain TypeScript with no third-party runtime dependencies. Strict Content Security Policies work as they are.
+  </Card>
+</CardGrid>
+
+## Start
+
+<CardGrid>
+  <LinkCard title="Getting started" href="/getting-started/" description="Install the packages and put a scene on a page." />
+  <LinkCard title="Playground" href="/playground/" description="Try every presentation and setting on a live scene." />
+  <LinkCard title="Scene manifests" href="/guides/scene-manifests/" description="How a scene is described." />
+  <LinkCard title="GitHub" href="https://github.com/mlilli/glyphz-engine" description="Source, issues and releases." />
+  <LinkCard title="npm" href="https://www.npmjs.com/org/glyphz" description="The four packages: schema, core, worker and browser." />
+</CardGrid>

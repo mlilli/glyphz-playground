@@ -1,0 +1,13 @@
+// The GlyphZ website is a static site served from Cloudflare Workers static assets at glyphz.mikelilli.com.
+// No Worker code: Cloudflare serves dist/ with the headers in public/_headers.
+// Deploy with `pnpm run deploy`, only with the maintainer's go-ahead.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "glyphz-playground",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+  },
+  "routes": [{ "pattern": "glyphz.mikelilli.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+}

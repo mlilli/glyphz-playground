@@ -1,0 +1,12 @@
+// A preview copy of the website on a workers.dev address, with no custom domain, for checking work before it goes to
+// glyphz.mikelilli.com. Deploy with `pnpm run deploy:preview`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "glyphz-site-preview",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+  },
+  "workers_dev": true,
+  "observability": { "enabled": true },
+}

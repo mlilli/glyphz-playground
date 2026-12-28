@@ -1,0 +1,74 @@
+# The single required check: every gate runs in one job named "Gates".
+#
+# The engine comes from npm; only its unpublished lint configuration is vendored (vendor/glyphz/).
+# Actions are pinned by commit SHA; Dependabot keeps the pins current.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The Git hooks are for local commits; CI runs every gate itself.
+  HUSKY: "0"
+
+jobs:
+  gates:
+    name: Gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Enable Corepack (pins pnpm from package.json packageManager)
+        run: corepack enable
+
+      - name: Set up Node (from .nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint (ESLint, zero warnings)
+        run: pnpm lint
+
+      - name: Lint (Markdown)
+        run: pnpm lint:markdown
+
+      - name: Formatting (Prettier)
+        run: pnpm prettier:check
+
+      - name: Spelling (cspell, en-US)
+        run: pnpm cspell
+
+      # The browser tests drive a real headless Chromium. Locally they use the installed Google Chrome;
+      # here Playwright installs its own build and the system libraries it needs.
+      - name: Install Chromium for the browser tests
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Tests and coverage (100% thresholds)
+        run: pnpm test:coverage
+
+      - name: Build
+        run: pnpm build
+
+      # Every built page in Chromium behind the real response headers: no console errors, no policy violations,
+      # links resolve, search works and the playground runs its scene in the worker.
+      - name: Built-site check
+        run: pnpm check:site

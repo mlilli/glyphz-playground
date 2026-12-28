@@ -1,0 +1,27 @@
+# Response headers for the site (Cloudflare Workers static assets).
+#
+# Each page carries its own Content-Security-Policy in a meta tag that Astro writes at build time, with a hash for every
+# inline script and style on that page. A meta tag cannot carry frame-ancestors, so this header adds it, with the
+# directives that never involve scripts or styles. Browsers enforce both policies, so a resource must pass each.
+# Everything comes from this origin: the scene worker is a same-origin module, and nothing needs eval or blob: workers.
+# Each page adds Cloudflare's Web Analytics beacon itself (src/analytics/beacon.ts), and a zone Configuration Rule turns
+# Cloudflare's edge injection off for this host, so it loads once. The per-page policy allows the beacon.
+
+/*
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+
+# Astro fingerprints everything under /_astro/, so those files can be cached for a year and never revalidated.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Pictures without a content hash in their names: cache for a day, then refresh in the background.
+/hero/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/playground/test-card.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
