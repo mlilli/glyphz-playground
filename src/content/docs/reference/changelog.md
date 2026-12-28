@@ -6,6 +6,13 @@ description: Release notes for the GlyphZ packages.
 Each package has its own version: a package moves only when it changes or when a package it depends on does. Full notes
 are on [GitHub releases](https://github.com/mlilli/glyphz-engine/releases).
 
+## 0.4.0
+
+`@glyphz/core` 0.4.0 and `@glyphz/schema` 0.3.0; `@glyphz/worker` 0.1.3 and `@glyphz/browser` 0.1.4, which take them.
+
+- `sprite` layers now play: one image holds every frame, and an input can pick the frame. Before this, a scene with a
+  sprite layer was refused. See [sprites](/guides/layers/#sprites).
+
 ## 0.3.0
 
 `@glyphz/core` 0.3.0; `@glyphz/worker` 0.1.2 and `@glyphz/browser` 0.1.3, which take the new core.

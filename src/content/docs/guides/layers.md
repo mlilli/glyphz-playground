@@ -28,10 +28,33 @@ Every layer has a `transform` in normalized coordinates: `x`, `y`, `width` and `
 | `source.type` | Draws                                                                   |
 | ------------- | ----------------------------------------------------------------------- |
 | `image`       | An image asset, by its id in `assets`                                   |
-| `sprite`      | A sprite asset, by its id in `assets`                                   |
+| `sprite`      | An animation, from an image asset that holds every frame                |
 | `solid`       | One color                                                               |
 | `procedural`  | Pixels from a behavior's `draw`, such as a gradient sky or a starfield  |
 | `surface`     | A [surface](/guides/surfaces/), such as a CRT screen the host writes to |
+
+## Sprites
+
+A sprite plays a **sheet**: one image cut into equal cells by `columns` and `rows`. Cells are numbered from 0, left to
+right and then down.
+
+```json
+{
+  "id": "gull",
+  "source": { "type": "sprite", "asset": "gull", "columns": 4, "frames": [0, 1, 2, 3, 2, 1], "frameDurationMs": 120 },
+  "transform": { "x": 0.6, "y": 0.2, "width": 0.1, "height": 0.08 }
+}
+```
+
+- `frames` lists the cells to play, in order. Without it, every cell plays once.
+- `frameDurationMs` is how long each frame shows. Without it, the sprite holds its first frame.
+- `loop: false` stops on the last frame.
+
+The sheet has to divide evenly into its grid. To choose the frame yourself,
+[bind an input](/guides/inputs-and-bindings/) to the layer's `frame`, which counts positions in `frames` from 0: that is
+how a door can open and close when a switch changes.
+
+Added in `@glyphz/core` 0.4.0 and `@glyphz/schema` 0.3.0.
 
 ## Assets
 
