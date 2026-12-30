@@ -40,8 +40,8 @@ so every frame sees one consistent set of values.
 ]
 ```
 
-- `target.property` is one of `opacity`, `offsetX`, `offsetY` or `emissiveIntensity` (the last only on a layer with an
-  emissive material).
+- `target.property` is one of `opacity`, `offsetX`, `offsetY`, `frame` (only on a [sprite](/guides/layers/#sprites)) or
+  `emissiveIntensity` (only on a layer with an emissive material).
 - `mapping` turns values into numbers, looked up by their text (`"true"`, `"storm"`); a value it doesn't list gives 0.
   Without a mapping, a number input's value is used as it is.
 - `transition` eases from the old value to the new one. `easing` is `linear`, `ease-in`, `ease-out` or `ease-in-out`. If

@@ -200,17 +200,17 @@ importers:
         specifier: ^5.3.2
         version: 5.3.2
       '@glyphz/browser':
-        specifier: 0.1.3
-        version: 0.1.3
+        specifier: 0.1.4
+        version: 0.1.4
       '@glyphz/core':
+        specifier: 0.4.0
+        version: 0.4.0
+      '@glyphz/schema':
         specifier: 0.3.0
         version: 0.3.0
-      '@glyphz/schema':
-        specifier: 0.2.0
-        version: 0.2.0
       '@glyphz/worker':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.1.3
+        version: 0.1.3
       astro:
         specifier: ^7.4.14
         version: 7.5.2(@types/node@24.19.5)(@typescript-eslint/types@8.74.0)(esbuild@0.28.2)(yaml@2.9.1)
@@ -1077,11 +1077,11 @@ packages:
   '@gerrit0/mini-shiki@3.23.0':
     resolution: {integrity: sha512-bEMORlG0cqdjVyCEuU0cDQbORWX+kYCeo0kV1lbxF5bt4r7SID2l9bqsxJEM0zndaxpOUT7riCyIVEuqq/Ynxg==}
 
-  '@glyphz/browser@0.1.3':
-    resolution: {integrity: sha512-3q2W9pZ0KuFnUqlf2TC5UpFNcfN2Myzo3IFyx4dy82pVPq19RjKhMgiDZQG5qr1Qtymqa06CnpFU9ZK2rdzzRw==}
+  '@glyphz/browser@0.1.4':
+    resolution: {integrity: sha512-TqdC3cUg25LLXMMjQYF+bLLHumRZIjE8fUos7na64wh7WxpLs8kF6i62DlBGO+sOdAFAwK/LoQCWoaLP7xjQqg==}
 
-  '@glyphz/core@0.3.0':
-    resolution: {integrity: sha512-Uc10BPrV25173v47ecGJDOpKfpWgc9VJ9zE2Z0mvfzi6D3RBqUWYa+a3XkljKSp2fG2e9axLiDUcjO/UbQq3Iw==}
+  '@glyphz/core@0.4.0':
+    resolution: {integrity: sha512-gFUVfJ6TDPwshDELj5f5GxsR3PNIKtJjOEKu6RASUfuqUPXEmJ8OhtklKu/IFSF1uMoe84WwTU4tiLBTPD/tJQ==}
 
   '@glyphz/eslint@file:vendor/glyphz/glyphz-eslint-0.0.0.tgz':
     resolution: {integrity: sha512-dfbL1nyyBXfrS1HkMu6x3owniv8u4j0Zf8zZVzlDzmV3RmFGa0I7R6gmTsapGXduTI1jsZ58q6mFBXNpQqFQIg==, tarball: file:vendor/glyphz/glyphz-eslint-0.0.0.tgz}
@@ -1089,11 +1089,11 @@ packages:
     peerDependencies:
       eslint: ^10.0.0
 
-  '@glyphz/schema@0.2.0':
-    resolution: {integrity: sha512-sSsl803GpVls/REVeJnhXqjJ0Su4ky14vXpPbrClwn77hx5Gl+52/yVdpqNobkvzTIzyhxwBwfMhAJJv8qApVA==}
+  '@glyphz/schema@0.3.0':
+    resolution: {integrity: sha512-nJI7u5m3SPL/88Fp6IM1T7XisjXW9pIOOM7+Ar2AlnXCuaoO7CpVdq8FBqNqffy137ZBZGPV+PkExF+OEiuZRg==}
 
-  '@glyphz/worker@0.1.2':
-    resolution: {integrity: sha512-PMAhRCm9OAnrbDwSyO4ivRKvO7yiYJMi/NAoZsC2mXfdVo+ezhpAiGv/vwyo/RF7RsYwgaQ55RCT28EclWLwAg==}
+  '@glyphz/worker@0.1.3':
+    resolution: {integrity: sha512-c9vtw6ywoCAsGhutVmm5DkzzcyJKR25vb/mKTRXaI7AxsoWSIom3klLHkWXTOtqyvMeg7uLcUgmWlKPUp2Lx9w==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -4587,15 +4587,15 @@ snapshots:
       '@shikijs/types': 3.23.0
       '@shikijs/vscode-textmate': 10.1.0
 
-  '@glyphz/browser@0.1.3':
+  '@glyphz/browser@0.1.4':
     dependencies:
-      '@glyphz/core': 0.3.0
-      '@glyphz/schema': 0.2.0
-      '@glyphz/worker': 0.1.2
+      '@glyphz/core': 0.4.0
+      '@glyphz/schema': 0.3.0
+      '@glyphz/worker': 0.1.3
 
-  '@glyphz/core@0.3.0':
+  '@glyphz/core@0.4.0':
     dependencies:
-      '@glyphz/schema': 0.2.0
+      '@glyphz/schema': 0.3.0
 
   '@glyphz/eslint@file:vendor/glyphz/glyphz-eslint-0.0.0.tgz(eslint@10.17.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
@@ -4611,12 +4611,12 @@ snapshots:
       - supports-color
       - typescript
 
-  '@glyphz/schema@0.2.0': {}
+  '@glyphz/schema@0.3.0': {}
 
-  '@glyphz/worker@0.1.2':
+  '@glyphz/worker@0.1.3':
     dependencies:
-      '@glyphz/core': 0.3.0
-      '@glyphz/schema': 0.2.0
+      '@glyphz/core': 0.4.0
+      '@glyphz/schema': 0.3.0
 
   '@humanfs/core@0.19.2':
     dependencies:
