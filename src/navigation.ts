@@ -30,6 +30,14 @@ export const SIDEBAR: readonly NavGroup[] = [
 	},
 	{
 		items: [
+			{ label: 'Make your first scene', slug: 'studio' },
+			{ label: 'Lights, motion and time', slug: 'studio/lights-motion-and-time' },
+			{ label: 'Share or use a scene', slug: 'studio/share-a-scene' },
+		],
+		label: 'Studio',
+	},
+	{
+		items: [
 			{ label: 'Scene manifests', slug: 'guides/scene-manifests' },
 			{ label: 'Layers and assets', slug: 'guides/layers' },
 			{ label: 'Lighting and time of day', slug: 'guides/lighting' },
